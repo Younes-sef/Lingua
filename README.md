@@ -1,56 +1,82 @@
-# Welcome to your Expo app 👋
+# 🌍 Lingua (Dualingo) - Gamified Language Learning
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Lingua (formerly Dualingo) is a comprehensive, gamified language learning application inspired by Duolingo. It is built as a universal app using React Native and Expo, featuring real-time messaging, live video calling, AI-powered integrations, and a beautiful native UI.
 
-## Get started
+## ✨ Features
 
-1. Install dependencies
+- **Gamified Learning Experience**: Interactive lessons, quizzes, and animations.
+- **Real-Time Chat**: Integrated messaging functionality powered by Stream Chat.
+- **Live Video Calls**: High-quality video and audio communication using Stream Video SDK.
+- **AI Integrations**: OpenAI-powered features for intelligent language practice.
+- **Secure Authentication**: Seamless user onboarding, login, and session management via Clerk.
+- **Cross-Platform**: Runs universally on iOS, Android, and the Web.
+- **Modern UI**: Styled efficiently using NativeWind v5 (Tailwind CSS v4) with fluid animations using Reanimated.
+- **Analytics**: Deep user insights and tracking via PostHog.
 
-   ```bash
-   npm install
-   ```
+## 🛠️ Tech Stack
 
-2. Start the app
+### Core
+- **Framework:** [Expo](https://expo.dev/) (SDK 56) & [React Native](https://reactnative.dev/)
+- **Routing:** [Expo Router](https://docs.expo.dev/router/introduction/) (File-based routing)
+- **Language:** [TypeScript](https://www.typescriptlang.org/)
+- **Styling:** [NativeWind v5](https://www.nativewind.dev/) (Tailwind CSS v4)
+- **State Management:** [Zustand](https://github.com/pmndrs/zustand)
+- **Animations:** [React Native Reanimated](https://docs.swmansion.com/react-native-reanimated/) & Confetti/Haptics
 
-   ```bash
-   npx expo start
-   ```
+### Backend & Integrations
+- **Authentication:** [Clerk](https://clerk.com/) (`@clerk/expo`, `@clerk/backend`)
+- **Chat & Video:** [Stream](https://getstream.io/) (`stream-chat-expo`, `@stream-io/video-react-native-sdk`)
+- **AI:** [OpenAI SDK](https://openai.com/)
+- **Analytics:** [PostHog](https://posthog.com/)
 
-In the output, you'll find options to open the app in a
+## 🚀 How to Run It Locally
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+Follow these steps to get the project up and running on your local machine.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### 1. Prerequisites
+Make sure you have [Node.js](https://nodejs.org/) and `npm` (or `yarn`/`pnpm`) installed.
+If testing on a physical device, download the **Expo Go** app on your iOS or Android device.
 
-## Get a fresh project
-
-When you're ready, run:
-
+### 2. Clone the Repository
 ```bash
-npm run reset-project
+git clone https://github.com/Younes-sef/Lingua.git
+cd Lingua
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### 3. Install Dependencies
+```bash
+npm install
+```
 
-### Other setup steps
+### 4. Setup Environment Variables
+Create a `.env` file in the root of the project and populate it with your API keys. You will need keys for Clerk, Stream, PostHog, and OpenAI:
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```env
+# Clerk
+EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key
+CLERK_SECRET_KEY=your_clerk_secret_key
 
-## Learn more
+# PostHog Analytics
+EXPO_PUBLIC_POSTHOG_KEY=your_posthog_key
+EXPO_PUBLIC_POSTHOG_HOST=https://us.i.posthog.com
 
-To learn more about developing your project with Expo, look at the following resources:
+# Stream (Chat & Video)
+STREAM_API_KEY=your_stream_api_key
+STREAM_API_SECRET=your_stream_secret_key
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+# OpenAI
+OPENAI_API_KEY=your_openai_api_key
+```
 
-## Join the community
+### 5. Start the Development Server
+```bash
+npx expo start
+```
 
-Join our community of developers creating universal apps.
+### 6. Open the App
+- Press `a` in the terminal to open the app in an Android Emulator.
+- Press `i` to open the app in an iOS Simulator.
+- Scan the QR code with your camera (iOS) or the Expo Go app (Android) to run it on your physical device.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+---
+
